@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Важный вопрос ❤️</title>
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    overflow: hidden;
+    background: linear-gradient(135deg, #ff758c, #ff7eb3);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: Arial, sans-serif;
+}
+
+.container {
+    text-align: center;
+    color: white;
+}
+
+h1 {
+    font-size: 2.5em;
+    margin-bottom: 40px;
+}
+
+button {
+    padding: 15px 30px;
+    font-size: 20px;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    margin: 10px;
+    transition: 0.3s;
+}
+
+#yes {
+    background: #ffffff;
+    color: #ff2e63;
+}
+
+#no {
+    background: #ff2e63;
+    color: white;
+    position: absolute;
+}
+
+#result {
+    display: none;
+    font-size: 2em;
+    margin-top: 30px;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Наташенька, ты меня любишь? ❤️</h1>
+    <button id="yes">Да ❤️</button>
+    <button id="no">Нет 🙈</button>
+    <div id="result">Я так и знал 😍❤️</div>
+</div>
+
+<script>
+const noBtn = document.getElementById("no");
+const yesBtn = document.getElementById("yes");
+const result = document.getElementById("result");
+
+// кнопка "Нет" убегает
+function moveButton() {
+    const maxX = window.innerWidth - noBtn.offsetWidth;
+    const maxY = window.innerHeight - noBtn.offsetHeight;
+
+    const x = Math.random() * maxX;
+    const y = Math.random() * maxY;
+
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+}
+
+// для компьютера
+noBtn.addEventListener("mouseover", moveButton);
+
+// для телефона
+noBtn.addEventListener("touchstart", function(e) {
+    e.preventDefault();
+    moveButton();
+});
+
+// при нажатии "Да"
+yesBtn.addEventListener("click", () => {
+    document.querySelector("h1").style.display = "none";
+    yesBtn.style.display = "none";
+    noBtn.style.display = "none";
+    result.style.display = "block";
+});
+</script>
+
+</body>
+</html>
